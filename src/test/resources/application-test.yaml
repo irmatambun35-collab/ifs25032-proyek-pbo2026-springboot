@@ -1,0 +1,7 @@
+# Profil test: H2 in-memory dengan MODE=PostgreSQL (dipakai JdbcRepositoriesTest & AppConfigTest).
+spring:
+  datasource:
+    url: jdbc:h2:mem:telvora;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver

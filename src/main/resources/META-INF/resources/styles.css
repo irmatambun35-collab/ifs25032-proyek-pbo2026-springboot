@@ -1,0 +1,221 @@
+/* ============================================================
+   TELVORA - tema visual (hanya CSS; tidak mengubah kode Java)
+   ============================================================ */
+html {
+  --tv-teal: #0f766e;
+  --tv-teal-dark: #115e59;
+  --tv-cyan: #0e7490;
+  --tv-indigo: #4f46e5;
+  --tv-ink: #0f172a;
+  --tv-muted: #475569;
+  --tv-line: #e2e8f0;
+
+  --lumo-primary-color: #0f766e;
+  --lumo-primary-color-50pct: rgba(15, 118, 110, 0.5);
+  --lumo-primary-color-10pct: rgba(15, 118, 110, 0.1);
+  --lumo-primary-text-color: #0f766e;
+  --lumo-secondary-text-color: #475569;
+  --lumo-tertiary-text-color: #475569;
+  --lumo-body-text-color: #0f172a;
+  --lumo-header-text-color: #0f172a;
+  --lumo-border-radius-m: 10px;
+  --lumo-border-radius-l: 16px;
+  --lumo-size-m: 2.75rem;
+  --lumo-font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  background: linear-gradient(180deg, #ccfbf1 0%, #f0fdfa 220px, #f8fafc 520px);
+  background-attachment: fixed;
+}
+body { margin: 0; color: var(--tv-ink); background: transparent; }
+a { color: var(--tv-teal); text-decoration: underline; }
+a:focus-visible, vaadin-button:focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+
+/* pointer saat hover */
+vaadin-button:not([disabled]), vaadin-menu-bar-item, vaadin-context-menu-item, vaadin-tab,
+vaadin-drawer-toggle, vaadin-upload-file, vaadin-side-nav-item, vaadin-grid-sorter, a { cursor: pointer; }
+vaadin-button[disabled] { cursor: not-allowed; }
+
+/* ---------- ikon (SVG inline) ---------- */
+html {
+  --ico-signal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20v-4M9 20v-8M14 20V8M19 20V4'/%3E%3C/svg%3E");
+  --ico-cash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='12' rx='2'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E");
+  --ico-data: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/%3E%3C/svg%3E");
+  --ico-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --ico-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20L12 3z'/%3E%3Cpath d='M12 10v4M12 17v.5'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Halaman login & daftar
+   ============================================================ */
+.tv-auth {
+  position: relative; overflow: hidden; min-height: 100vh; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.5rem; gap: 1rem;
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(20, 184, 166, .75) 0%, transparent 62%),
+    radial-gradient(800px 520px at 108% 108%, rgba(99, 102, 241, .7) 0%, transparent 60%),
+    linear-gradient(160deg, #06202b 0%, #0b2f3a 100%);
+}
+.tv-auth::before, .tv-auth::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none; filter: blur(2px);
+}
+.tv-auth::before { width: 340px; height: 340px; top: -120px; right: -90px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
+.tv-auth::after { width: 420px; height: 420px; bottom: -180px; left: -120px;
+  background: radial-gradient(circle at 60% 40%, rgba(45,212,191,.28), rgba(45,212,191,0) 70%); }
+.tv-auth > * { position: relative; z-index: 1; }
+.tv-auth h1 {
+  margin: 0; font-size: 2.6rem; font-weight: 800; letter-spacing: .06em; color: #fff;
+  display: flex; align-items: center; gap: .75rem;
+}
+.tv-auth h1::before {
+  content: ""; width: 52px; height: 52px; border-radius: 16px; flex: none;
+  background: var(--ico-signal) center / 28px no-repeat, linear-gradient(135deg, #2dd4bf, #6366f1);
+  box-shadow: 0 8px 24px rgba(45, 212, 191, .45);
+}
+.tv-auth .tv-intro { margin: 0 0 .5rem; max-width: 30rem; text-align: center; color: #e2e8f0; font-size: 1.05rem; line-height: 1.5; }
+.tv-auth-card {
+  width: 100%; max-width: 26rem; box-sizing: border-box; background: #fff; border-radius: 20px;
+  padding: 1.75rem; display: flex; flex-direction: column; gap: .75rem;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, .45), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.tv-auth-card h2 { margin: 0 0 .25rem; font-size: 1.35rem; font-weight: 800; color: var(--tv-ink); }
+.tv-error { color: #b91c1c; font-weight: 600; min-height: 1.25rem; }
+.tv-link { display: inline-block; padding: .75rem .5rem; min-height: 1.5rem; text-align: center; font-weight: 600; }
+
+/* ============================================================
+   Kerangka aplikasi: navbar & menu samping
+   ============================================================ */
+vaadin-app-layout, vaadin-app-layout::part(content) { background: transparent; }
+vaadin-app-layout::part(navbar) {
+  background: linear-gradient(90deg, #0f766e 0%, #0e7490 60%, #4f46e5 130%);
+  color: #fff; box-shadow: 0 4px 18px rgba(15, 118, 110, .35); border: none;
+}
+vaadin-app-layout::part(drawer) { background: #fff; border-right: 1px solid var(--tv-line); box-shadow: 4px 0 24px rgba(15, 23, 42, .04); }
+vaadin-drawer-toggle { color: #fff; }
+vaadin-app-layout vaadin-menu-bar { color: #fff; }
+vaadin-avatar { background-color: #ccfbf1; color: #115e59; font-weight: 700; --vaadin-avatar-size: 2.25rem; }
+
+vaadin-side-nav { padding: .5rem; }
+vaadin-side-nav-item { margin: 2px 0; }
+vaadin-side-nav-item::part(content) { border-radius: 12px; padding-block: .35rem; font-weight: 600; color: #334155; transition: background .15s ease, color .15s ease; }
+vaadin-side-nav-item::part(content):hover { background: #f0fdfa; color: var(--tv-teal-dark); }
+vaadin-side-nav-item[current]::part(content) { background: linear-gradient(90deg, #ccfbf1, #e0f2fe); color: var(--tv-teal-dark); }
+vaadin-side-nav-item vaadin-icon { color: var(--tv-teal); }
+
+/* ============================================================
+   Halaman: banner judul, kartu ringkasan, toolbar
+   ============================================================ */
+.tv-page { padding: 1.25rem; box-sizing: border-box; gap: .9rem; }
+.tv-page > h1 {
+  position: relative; overflow: hidden; margin: 0; padding: 1.35rem 1.6rem; box-sizing: border-box;
+  font-size: 1.6rem; font-weight: 800; line-height: 1.25; color: #fff; border-radius: 20px;
+  background: linear-gradient(120deg, #0f766e 0%, #0e7490 55%, #4f46e5 115%);
+  box-shadow: 0 14px 34px rgba(15, 118, 110, .3);
+}
+.tv-page > h1::after {
+  content: ""; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%); pointer-events: none;
+}
+.tv-page > h2 { margin: .5rem 0 0; font-size: 1.2rem; font-weight: 800; color: var(--tv-teal-dark); }
+.tv-note { margin: 0; color: var(--tv-muted); }
+
+.tv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: 100%; }
+.tv-stat {
+  position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center;
+  background: #fff; border-radius: 18px; padding: 1rem 1.1rem; border-top: 4px solid var(--c, #0d9488);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .07); transition: transform .18s ease, box-shadow .18s ease;
+}
+.tv-stat:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15, 23, 42, .12); }
+.tv-stat::before {
+  content: ""; grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 14px;
+  background-color: var(--c, #0d9488); background-repeat: no-repeat; background-position: center; background-size: 26px;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--c, #0d9488) 45%, transparent);
+}
+.tv-stat-label { grid-column: 2; grid-row: 1; display: block; color: var(--tv-muted); font-size: .85rem; font-weight: 600; }
+.tv-stat-value { grid-column: 2; grid-row: 2; display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.2; color: var(--tv-ink); }
+.tv-cards > .tv-stat:nth-child(1) { --c: #0d9488; }
+.tv-cards > .tv-stat:nth-child(2) { --c: #059669; }
+.tv-cards > .tv-stat:nth-child(3) { --c: #4f46e5; }
+.tv-cards > .tv-stat:nth-child(4) { --c: #d97706; }
+.tv-cards > .tv-stat:nth-child(5) { --c: #dc2626; }
+.tv-cards > .tv-stat:nth-child(1)::before { background-image: var(--ico-signal); }
+.tv-cards > .tv-stat:nth-child(2)::before { background-image: var(--ico-cash); }
+.tv-cards > .tv-stat:nth-child(3)::before { background-image: var(--ico-data); }
+.tv-cards > .tv-stat:nth-child(4)::before { background-image: var(--ico-clock); }
+.tv-cards > .tv-stat:nth-child(5)::before { background-image: var(--ico-alert); }
+.tv-balance { color: #047857; } .tv-quota { color: #4338ca; }
+.tv-warn { color: #b45309; } .tv-danger { color: #b91c1c; }
+
+.tv-toolbar {
+  display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; width: 100%; box-sizing: border-box;
+  background: #fff; border-radius: 18px; padding: .8rem 1rem; box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+}
+.tv-empty { padding: 1rem; color: var(--tv-muted); }
+
+/* ============================================================
+   Tombol & input
+   ============================================================ */
+vaadin-button { font-weight: 600; border-radius: 12px; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+vaadin-button:not([disabled]):active { transform: scale(.97); }
+vaadin-button[theme~="primary"]:not([theme~="error"]) {
+  background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; box-shadow: 0 6px 16px rgba(15, 118, 110, .35);
+}
+vaadin-button[theme~="primary"][theme~="error"] { box-shadow: 0 6px 16px rgba(220, 38, 38, .3); }
+vaadin-button[theme~="primary"]:not([disabled]):hover { filter: brightness(1.08); transform: translateY(-1px); }
+vaadin-button:not([theme]) { background: #f1f5f9; color: var(--tv-teal-dark); }
+vaadin-button:not([theme]):not([disabled]):hover { background: #e2e8f0; }
+vaadin-button[theme~="tertiary"] { color: var(--tv-teal); }
+vaadin-button[theme~="tertiary"]:not([disabled]):hover { background: #f0fdfa; }
+vaadin-button[theme~="tertiary"][theme~="error"] { color: #b91c1c; }
+vaadin-button[theme~="tertiary"][theme~="error"]:not([disabled]):hover { background: #fee2e2; }
+
+vaadin-text-field, vaadin-password-field, vaadin-combo-box, vaadin-date-picker, vaadin-text-area { --lumo-contrast-10pct: #eef2f7; }
+vaadin-progress-bar { --lumo-primary-color: #14b8a6; }
+
+/* ============================================================
+   Tabel (Grid)
+   ============================================================ */
+vaadin-grid {
+  border: none; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, .08);
+}
+vaadin-grid::part(header-cell) {
+  background: #f0fdfa; color: var(--tv-teal-dark); font-weight: 800; font-size: .74rem;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+vaadin-grid::part(body-cell) { padding-block: .35rem; }
+vaadin-grid::part(body-cell):hover { background: #f0fdfa; }
+
+/* ============================================================
+   Badge status layanan (kontras teks >= 4.5:1)
+   ============================================================ */
+.tv-badge { display: inline-flex; align-items: center; padding: .2rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.tv-badge::before { content: ""; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: currentColor; }
+.tv-status-active { background: #dcfce7; color: #166534; }
+.tv-status-expiring_soon { background: #ffedd5; color: #9a3412; }
+.tv-status-expired { background: #fee2e2; color: #991b1b; }
+.tv-status-quota_low { background: #fef9c3; color: #854d0e; }
+.tv-status-balance_low { background: #dbeafe; color: #1e40af; }
+
+/* ============================================================
+   Dialog
+   ============================================================ */
+.tv-dialog::part(overlay) { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(2, 6, 23, .45); }
+.tv-dialog::part(header) { background: linear-gradient(120deg, #0f766e, #0e7490 70%, #4f46e5 130%); color: #fff; }
+.tv-dialog::part(title) { color: #fff; font-weight: 800; }
+.tv-dialog::part(footer) { background: #f8fafc; border-top: 1px solid var(--tv-line); justify-content: flex-end; }
+.tv-dialog { --lumo-header-text-color: #fff; }
+.tv-dialog-close { color: #fff; }
+.tv-preview-box { overflow: auto; max-height: 60vh; max-width: 80vw; }
+.tv-preview-img { cursor: zoom-in; max-width: 100%; display: block; border-radius: 12px; }
+.tv-thumb { height: 40px; width: auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, .2); }
+
+@media (max-width: 640px) {
+  .tv-page { padding: .75rem; }
+  .tv-page > h1 { font-size: 1.3rem; padding: 1.1rem 1.2rem; }
+  .tv-auth h1 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

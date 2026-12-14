@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ifs25032-proyek-pbo2026-springboot-telvora
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    livereload:
+      enabled: true
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    min-response-size: 512
+    mime-types: text/html,text/css,text/plain,application/javascript,text/javascript,application/json,image/svg+xml,application/manifest+json
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: TELVORASESSION
+        http-only: true
+        same-site: lax
+
+app:
+  root-username: ${ROOT_USERNAME:admin}
+  root-password: ${ROOT_PASSWORD:admin12345}
+  upload-dir: ${UPLOAD_DIR:uploads}
+
+vaadin:
+  launch-browser: false
+  liveReload:
+    enabled: true
