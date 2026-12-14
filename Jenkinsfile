@@ -58,10 +58,16 @@ pipeline {
                 sh '''
                     set -e
                     mkdir -p .trivy-cache || true
+                    # Trivy membaca ~/.m2/repository untuk resolusi pom.xml. Arahkan ke cache Maven hasil build
+                    # agar tidak mengunduh ulang dari Maven Central (menghindari HTTP 429).
+                    mkdir -p /tmp/.m2
+                    ln -sfn "$WORKSPACE/.m2repo" /tmp/.m2/repository
                     echo "=== Trivy Scan ==="
                     trivy fs \\
                         --cache-dir .trivy-cache \\
                         --skip-dirs .m2repo,target,.trivy-cache \\
+                        --skip-version-check \\
+                        --offline-scan \\
                         --scanners vuln \\
                         --severity HIGH,CRITICAL \\
                         --format sarif \\
