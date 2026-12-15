@@ -47,12 +47,31 @@ class AuthUseCaseTest {
     }
 
     @Test
-    void ensureRootAdminIsIdempotent() throws Exception {
+    void ensureRootAdminCreatesAndIsIdempotent() throws Exception {
         User first = f.auth.ensureRootAdmin("admin", "admin12345");
         assertEquals(Role.ADMIN, first.role());
-        User second = f.auth.ensureRootAdmin("admin", "lain");
+        User second = f.auth.ensureRootAdmin("admin", "admin12345");
+        assertEquals(first.id(), second.id());
+        assertEquals(first.passwordHash(), second.passwordHash());
+        assertEquals(1, f.userRepo.findAll().size());
+    }
+
+    @Test
+    void ensureRootAdminResetsChangedPassword() throws Exception {
+        User first = f.auth.ensureRootAdmin("admin", "passwordlama");
+        User second = f.auth.ensureRootAdmin("admin", "admin12345");
         assertEquals(first.id(), second.id());
         assertEquals(1, f.userRepo.findAll().size());
         assertEquals(Role.ADMIN, f.auth.login("admin", "admin12345").role());
+        assertThrows(ValidationException.class, () -> f.auth.login("admin", "passwordlama"));
+    }
+
+    @Test
+    void ensureRootAdminPromotesRegularUser() throws Exception {
+        f.auth.register("admin", "admin12345", "Orang Biasa");
+        User root = f.auth.ensureRootAdmin("admin", "admin12345");
+        assertEquals(Role.ADMIN, root.role());
+        assertEquals("Orang Biasa", root.fullName());
+        assertEquals(1, f.userRepo.findAll().size());
     }
 }

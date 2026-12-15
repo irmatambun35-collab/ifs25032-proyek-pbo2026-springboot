@@ -38,8 +38,13 @@ public class AuthUseCase {
     }
 
     /** Membuat admin dari ROOT_* bila belum ada; mengembalikan user admin yang berlaku. */
-    public User ensureRootAdmin(String username, String password) {
-        return users.findByUsername(username).orElseGet(() ->
-                users.save(new User(0, username, hasher.hash(password), "Administrator", Role.ADMIN, null)));
+       public User ensureRootAdmin(String username, String password) {
+        return users.findByUsername(username)
+                .map(u -> u.role() == Role.ADMIN && hasher.matches(password, u.passwordHash())
+                        ? u
+                        : users.save(new User(u.id(), u.username(), hasher.hash(password),
+                                u.fullName(), Role.ADMIN, u.photoPath())))
+                .orElseGet(() ->
+                        users.save(new User(0, username, hasher.hash(password), "Administrator", Role.ADMIN, null)));
     }
 }

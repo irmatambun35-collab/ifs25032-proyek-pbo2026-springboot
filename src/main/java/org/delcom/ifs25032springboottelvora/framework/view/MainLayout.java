@@ -1,5 +1,6 @@
 package org.delcom.ifs25032springboottelvora.framework.view;
 
+import com.vaadin.flow.component.HasElement;
 import org.delcom.ifs25032springboottelvora.domain.entity.User;
 import org.delcom.ifs25032springboottelvora.domain.repository.IUserRepository;
 import org.delcom.ifs25032springboottelvora.framework.auth.AuthSession;
@@ -26,14 +27,20 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         setPrimarySection(Section.DRAWER);
     }
 
-    @Override
-    public void beforeEnter(BeforeEnterEvent event) {
+       @Override
+        public void beforeEnter(BeforeEnterEvent event) {
         User user = AuthSession.currentUser(users);
         if (user == null) {
             event.forwardTo(LoginView.class);
             return;
         }
         if (builtFor != user.id()) build(user);
+    }
+
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        super.showRouterLayoutContent(content);
+        if (content != null) content.getElement().setAttribute("role", "main");
     }
 
     private void build(User user) {
