@@ -1,6 +1,5 @@
 package org.delcom.ifs25032springboottelvora.framework.view;
 
-import com.vaadin.flow.component.HasElement;
 import org.delcom.ifs25032springboottelvora.domain.entity.User;
 import org.delcom.ifs25032springboottelvora.domain.repository.IUserRepository;
 import org.delcom.ifs25032springboottelvora.framework.auth.AuthSession;
@@ -8,6 +7,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.menubar.MenuBar;
@@ -27,20 +27,14 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         setPrimarySection(Section.DRAWER);
     }
 
-       @Override
-        public void beforeEnter(BeforeEnterEvent event) {
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
         User user = AuthSession.currentUser(users);
         if (user == null) {
             event.forwardTo(LoginView.class);
             return;
         }
         if (builtFor != user.id()) build(user);
-    }
-
-    @Override
-    public void showRouterLayoutContent(HasElement content) {
-        super.showRouterLayoutContent(content);
-        if (content != null) content.getElement().setAttribute("role", "main");
     }
 
     private void build(User user) {
@@ -71,6 +65,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
             nav.addItem(new SideNavItem("Pengguna", UsersView.class, VaadinIcon.USERS.create()));
         }
         addToDrawer(nav);
-        addToNavbar(toggle, brand, menu);
+        // <header> = landmark "banner" agar konten navbar tidak melanggar aturan axe "region"
+        Header header = new Header(toggle, brand, menu);
+        header.addClassName("tv-navbar");
+        addToNavbar(header);
     }
 }
